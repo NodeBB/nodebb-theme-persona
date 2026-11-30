@@ -1,17 +1,23 @@
 .footer {
 	text-align: center;
-	-webkit-transition: opacity 200ms linear;
-	-moz-transition: opacity 200ms linear;
-	-ms-transition: opacity 200ms linear;
-	-o-transition: opacity 200ms linear;
-	transition: opacity 200ms linear;
 
 	.copyright {
 		padding-bottom: 10px;
 	}
+}
 
-	&.ajaxifying {
-		-moz-opacity: 0.00;
-		opacity: 0.00;
+// Fallback opacity fade for browsers without the View Transition API
+:root.no-view-transitions {
+	.footer {
+		-webkit-transition: opacity 200ms linear;
+		-moz-transition: opacity 200ms linear;
+		-ms-transition: opacity 200ms linear;
+		-o-transition: opacity 200ms linear;
+		transition: opacity 200ms linear;
+
+		&.ajaxifying {
+			-moz-opacity: 0.00;
+			opacity: 0.00;
+		}
 	}
 }

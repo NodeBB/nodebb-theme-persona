@@ -26,17 +26,29 @@ a:hover, .btn-link:hover, .btn-link:active, .btn-link:focus {
 	text-decoration:none;
 }
 
+// Page transitions are animated via the View Transition API (see public/src/ajaxify.js)
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 150ms;
+}
+
 #content {
 	padding-bottom: 20px;
-	-webkit-transition: opacity 150ms linear;
-	-moz-transition: opacity 150ms linear;
-	-ms-transition: opacity 150ms linear;
-	-o-transition: opacity 150ms linear;
-	transition: opacity 150ms linear;
+}
 
-	&.ajaxifying {
-		-moz-opacity: 0;
-		opacity: 0;
+// Fallback opacity fade for browsers without the View Transition API
+:root.no-view-transitions {
+	#content {
+		-webkit-transition: opacity 150ms linear;
+		-moz-transition: opacity 150ms linear;
+		-ms-transition: opacity 150ms linear;
+		-o-transition: opacity 150ms linear;
+		transition: opacity 150ms linear;
+
+		&.ajaxifying {
+			-moz-opacity: 0;
+			opacity: 0;
+		}
 	}
 }
 
